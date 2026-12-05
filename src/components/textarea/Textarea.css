@@ -1,0 +1,206 @@
+/* Textarea.css */
+
+.textarea-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+
+  /*
+     * textarea가 부모 영역보다 커지지 않도록 제한합니다.
+     */
+  max-width: 100%;
+  min-width: 0;
+}
+
+.textarea-field--full {
+  width: 100%;
+}
+
+.textarea-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.textarea-field__required {
+  color: #dc2626;
+}
+
+.textarea {
+  /*
+     * padding, border까지 포함해서 width: 100%로 계산되게 합니다.
+     * 이 설정이 없으면 textarea가 부모 영역을 벗어날 수 있습니다.
+     */
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  outline: none;
+  background: #fff;
+
+  font-size: 14px;
+  line-height: 1.5;
+  color: #111827;
+
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.textarea::placeholder {
+  color: #9ca3af;
+}
+
+.textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* =========================
+     size
+  ========================= */
+
+.textarea--sm {
+  min-height: 80px;
+  padding: 10px 12px;
+}
+
+.textarea--md {
+  min-height: 120px;
+  padding: 12px 14px;
+}
+
+.textarea--lg {
+  min-height: 160px;
+  padding: 14px 16px;
+}
+
+.textarea--full {
+  width: 100%;
+}
+
+/* =========================
+     state
+  ========================= */
+
+.textarea--error {
+  border-color: #dc2626;
+}
+
+.textarea--error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.textarea--success {
+  border-color: #16a34a;
+}
+
+.textarea--success:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+/* =========================
+     resize
+  ========================= */
+
+/*
+   * 영역을 벗어나는 문제를 막으려면
+   * 기본적으로 vertical을 사용하는 편이 가장 안정적입니다.
+   */
+.textarea--resize-none {
+  resize: none;
+}
+
+.textarea--resize-vertical {
+  resize: vertical;
+}
+
+/*
+   * horizontal / both는 사용자가 가로로 늘릴 수 있기 때문에
+   * max-width: 100%를 같이 유지해야 부모 영역을 벗어나지 않습니다.
+   */
+.textarea--resize-horizontal {
+  resize: horizontal;
+  max-width: 100%;
+}
+
+.textarea--resize-both {
+  resize: both;
+  max-width: 100%;
+}
+
+/* =========================
+     disabled / readonly
+  ========================= */
+
+.textarea:disabled {
+  background: #f9fafb;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.textarea:read-only {
+  background: #f9fafb;
+}
+
+/* =========================
+     bottom message
+  ========================= */
+
+.textarea-field__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  /*
+     * 메시지 영역도 textarea 너비 안에서만 정렬되게 합니다.
+     */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.textarea-field__bottom > div {
+  min-width: 0;
+}
+
+.textarea-field__message {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  /*
+     * 긴 안내 문구가 있을 때도 영역을 벗어나지 않고 줄바꿈되게 합니다.
+     */
+  overflow-wrap: anywhere;
+}
+
+.textarea-field__message--helper {
+  color: #6b7280;
+}
+
+.textarea-field__message--error {
+  color: #dc2626;
+}
+
+.textarea-field__message--success {
+  color: #16a34a;
+}
+
+.textarea-field__count {
+  flex-shrink: 0;
+
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6b7280;
+}

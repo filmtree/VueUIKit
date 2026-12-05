@@ -1,0 +1,80 @@
+.tooltip-portal-trigger {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.tooltip-portal {
+  position: fixed;
+  z-index: 9999;
+
+  padding: 8px 10px;
+  border-radius: 6px;
+
+  background: #111827;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: keep-all;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+
+  pointer-events: none;
+}
+
+.tooltip-portal__arrow {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  background: #111827;
+
+  transform: rotate(45deg);
+}
+
+/* =========================
+     placement: top
+  ========================= */
+
+.tooltip-portal--top .tooltip-portal__arrow {
+  left: 50%;
+  bottom: -4px;
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* =========================
+     placement: bottom
+  ========================= */
+
+.tooltip-portal--bottom .tooltip-portal__arrow {
+  left: 50%;
+  top: -4px;
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* =========================
+     placement: left
+  ========================= */
+
+.tooltip-portal--left .tooltip-portal__arrow {
+  right: -4px;
+  top: 50%;
+
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* =========================
+     placement: right
+  ========================= */
+
+.tooltip-portal--right .tooltip-portal__arrow {
+  left: -4px;
+  top: 50%;
+
+  transform: translateY(-50%) rotate(45deg);
+}

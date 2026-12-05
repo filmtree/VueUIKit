@@ -16,7 +16,13 @@
     </aside>
 
     <main class="app-main">
+      <ToastProvider
+        position="top-right"
+        :default-duration="3000"
+        :max-count="5"
+      >
       <RouterView />
+      </ToastProvider>
     </main>
   </div>
 </template>
@@ -25,6 +31,8 @@
 import { RouterLink, RouterView } from 'vue-router'
 
 import { routerMenus } from './router/menu'
+import { ToastProvider } from './components/toast'
+
 </script>
 
 <style scoped>

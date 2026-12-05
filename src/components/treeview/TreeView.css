@@ -1,0 +1,136 @@
+.tree-view {
+  width: 100%;
+  box-sizing: border-box;
+
+  font-size: 14px;
+  color: #111827;
+}
+
+/* 개별 아이템 */
+.tree-view__item {
+  width: 100%;
+}
+
+/* 노드 한 줄 */
+.tree-view__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  min-height: 36px;
+
+  /*
+      depth에 따라 들여쓰기를 줍니다.
+      0depth는 0px, 1depth는 20px, 2depth는 40px...
+    */
+  padding: 0 8px 0 calc(8px + (var(--tree-depth) * 20px));
+
+  border-radius: 6px;
+
+  box-sizing: border-box;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tree-view__row:hover {
+  background: #f3f4f6;
+}
+
+.tree-view__row:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 선택된 노드 */
+.tree-view__item--selected > .tree-view__row {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+/* 비활성 노드 */
+.tree-view__item--disabled > .tree-view__row {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 토글 버튼 */
+.tree-view__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+
+  background: transparent;
+  color: currentColor;
+
+  cursor: pointer;
+}
+
+.tree-view__toggle:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.tree-view__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* children이 없는 노드는 토글 버튼 자리만 유지합니다. */
+.tree-view__toggle--empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tree-view__toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* 아이콘 */
+.tree-view__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+
+  font-size: 16px;
+}
+
+/* 라벨 */
+.tree-view__label {
+  overflow: hidden;
+
+  flex: 1 1 auto;
+  min-width: 0;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 하위 그룹 */
+.tree-view__children {
+  width: 100%;
+}
